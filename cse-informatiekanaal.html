@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE Informatiekanaal</title>
+<style>
+:root{--cse:#00b8e7;--navy:#071d35;--panel:#102d49;--muted:#a9c1d5;--white:#f5fbff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{display:grid;grid-template-rows:92px 1fr 54px;gap:16px;padding:22px 28px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--cse);padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:18px}.mark{width:12px;height:58px;background:var(--cse);border-radius:8px}
+h1{font-size:clamp(28px,3vw,48px);margin:0;letter-spacing:1px}.sub{color:var(--muted);font-size:16px;margin-top:5px}
+.time{text-align:right;font-size:clamp(28px,3vw,44px);font-weight:700}.date{font-size:15px;color:var(--muted);margin-top:4px}
+main{min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.panel{min-height:0;background:var(--panel);border:1px solid #244967;border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.panel h2{margin:0 0 15px;font-size:clamp(20px,2vw,29px);display:flex;align-items:center;gap:10px}
+.panel h2:before{content:"";display:inline-block;width:8px;height:25px;border-radius:4px;background:var(--cse)}
+.news-list{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:12px;min-height:0}
+.news-item{background:#0b233b;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;min-height:0;border-left:4px solid var(--cse)}
+.tag{color:var(--cse);font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px}
+.news-item h3{font-size:clamp(17px,1.55vw,24px);line-height:1.22;margin:0 0 6px}
+.news-item p{font-size:14px;line-height:1.35;color:var(--muted);margin:0}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:18px;min-height:0}
+.announcements{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;min-height:0}
+.announcement{background:#0b233b;border-radius:12px;padding:13px 15px;border-left:4px solid var(--cse);display:flex;flex-direction:column;justify-content:center}
+.announcement strong{font-size:clamp(16px,1.35vw,21px);margin-bottom:5px}.announcement span{font-size:14px;color:var(--muted);line-height:1.3}
+.sport-list{display:grid;grid-template-rows:repeat(3,1fr);gap:9px;min-height:0}
+.sport-item{background:#0b233b;border-radius:10px;padding:11px 14px;display:flex;flex-direction:column;justify-content:center}
+.sport-item strong{font-size:clamp(15px,1.25vw,19px);line-height:1.2}.sport-item small{color:var(--muted);margin-top:5px}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #244967;color:var(--muted);font-size:13px;padding-top:10px}
+#status{color:var(--cse)}
+@media(max-width:850px){body{padding:12px;grid-template-rows:70px 1fr 35px;gap:9px}main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.right{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.panel{padding:12px}.news-list{grid-template-rows:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark"></div><div><h1>CSE INFORMATIEKANAAL</h1><div class="sub">Nieuws • Sport • Topsportacademie</div></div></div>
+ <div><div class="time" id="clock">--:--</div><div class="date" id="date"></div></div>
+</header>
+<main>
+ <section class="panel">
+  <h2>Het laatste nieuws</h2>
+  <div class="news-list" id="generalNews">
+   <article class="news-item"><div class="tag">Algemeen nieuws</div><h3>Nieuws wordt geladen…</h3><p>De actuele berichten verschijnen automatisch.</p></article>
+  </div>
+ </section>
+ <div class="right">
+  <section class="panel">
+   <h2>CSE & school</h2>
+   <div class="announcements" id="announcements">
+    <article class="announcement"><strong>Welkom bij CSE</strong><span>Het informatiekanaal van de CSE Topsportacademie.</span></article>
+    <article class="announcement"><strong>Bekijk de planning</strong><span>Houd de communicatie van school en docenten in de gaten.</span></article>
+    <article class="announcement"><strong>Sport en school in balans</strong><span>Blijf op de hoogte van activiteiten en mededelingen.</span></article>
+   </div>
+  </section>
+  <section class="panel">
+   <h2>Sportnieuws</h2>
+   <div class="sport-list" id="sportNews">
+    <article class="sport-item"><strong>Sportnieuws wordt geladen…</strong><small>Even geduld</small></article>
+   </div>
+  </section>
+ </div>
+</main>
+<footer><span>CSE TOPSPORTACADEMIE</span><span id="status">Nieuws ophalen…</span><span>Automatisch bijgewerkt</span></footer>
+<script>
+// Pas de teksten hieronder aan om schoolmededelingen te wijzigen.
+const schoolBerichten = [
+ {titel:"Welkom bij CSE",tekst:"Het informatiekanaal van de CSE Topsportacademie."},
+ {titel:"Bekijk de planning",tekst:"Houd de communicatie van school en docenten in de gaten."},
+ {titel:"Sport en school in balans",tekst:"Blijf op de hoogte van activiteiten en mededelingen."}
+];
+const feeds = {
+ algemeen:"https://feeds.nos.nl/nosnieuwsalgemeen",
+ sport:"https://feeds.nos.nl/nossportalgemeen"
+};
+const proxy = url => "https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url);
+function escapeHtml(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function clean(value=""){const el=document.createElement("div");el.innerHTML=value;return (el.textContent||el.innerText||"").replace(/\s+/g," ").trim();}
+function formatDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleDateString("nl-NL",{day:"numeric",month:"long"});}
+async function loadFeed(url,target,count,label){
+ const el=document.getElementById(target);
+ try{
+  const response=await fetch(proxy(url),{cache:"no-store"});
+  if(!response.ok)throw new Error("Feed niet bereikbaar");
+  const data=await response.json();
+  if(data.status!=="ok"||!Array.isArray(data.items)||!data.items.length)throw new Error("Geen berichten");
+  el.innerHTML=data.items.slice(0,count).map(item=>{
+   const title=escapeHtml(clean(item.title)||"Nieuwsbericht");
+   const description=escapeHtml(clean(item.description).slice(0,170));
+   const date=formatDate(item.pubDate);
+   if(target==="generalNews")return '<article class="news-item"><div class="tag">'+label+(date?" • "+escapeHtml(date):"")+'</div><h3>'+title+'</h3><p>'+description+'</p></article>';
+   return '<article class="sport-item"><strong>'+title+'</strong><small>'+escapeHtml(date||label)+'</small></article>';
+  }).join("");
+  return true;
+ }catch(error){
+  el.innerHTML='<article class="'+(target==="generalNews"?"news-item":"sport-item")+'"><div class="tag">'+label+'</div><h3>Nieuws tijdelijk niet beschikbaar</h3><p>Controleer de internetverbinding. De pagina probeert het automatisch opnieuw.</p></article>';
+  return false;
+ }
+}
+function renderSchool(){
+ document.getElementById("announcements").innerHTML=schoolBerichten.map(item=>'<article class="announcement"><strong>'+escapeHtml(item.titel)+'</strong><span>'+escapeHtml(item.tekst)+'</span></article>').join("");
+}
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=new Intl.DateTimeFormat("nl-NL",{timeZone:"Europe/Amsterdam",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+ document.getElementById("date").textContent=new Intl.DateTimeFormat("nl-NL",{timeZone:"Europe/Amsterdam",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+}
+async function refresh(){
+ const results=await Promise.all([loadFeed(feeds.algemeen,"generalNews",4,"Algemeen nieuws"),loadFeed(feeds.sport,"sportNews",3,"Sportnieuws")]);
+ document.getElementById("status").textContent=results.every(Boolean)?"Nieuws bijgewerkt":"Niet alle nieuwsfeeds zijn bereikbaar";
+}
+renderSchool();updateClock();refresh();
+setInterval(updateClock,1000);
+setInterval(refresh,10*60*1000);
+</script>
+</body>
+</html>
